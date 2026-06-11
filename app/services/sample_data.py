@@ -3,7 +3,6 @@ from sqlalchemy.orm import Session
 
 from app.models.requirement import AppRequirement
 
-
 SAMPLES = [
     {
         "name": "kindle-sale-monitor",
@@ -55,7 +54,9 @@ SAMPLES = [
     },
     {
         "name": "toddler-private-rag",
-        "description": "保育園資料・育児メモをOCR+RAGで検索・AI要約する個人情報を含む文書検索アプリ",
+        "description": (
+            "保育園資料・育児メモをOCR+RAGで検索・AI要約する個人情報を含む文書検索アプリ"
+        ),
         "app_type": "rag",
         "execution_frequency": None,
         "monthly_access": 200,

@@ -1,7 +1,6 @@
 """Rule-based cloud platform selection engine."""
 from app.schemas.requirement import CloudScore, ComparisonResult
 
-
 # Cloud names
 GCP = "GCP"
 AWS = "AWS"
@@ -340,7 +339,8 @@ def _build_architecture(cloud: str, req) -> str:
         if req.has_ocr or req.has_image_video:
             return (
                 "S3 (画像保存) → Lambda (トリガー) → "
-                f"{'Textract (OCR)' if req.has_ocr else 'Rekognition (画像解析)'} → DynamoDB (メタデータ)"
+                f"{'Textract (OCR)' if req.has_ocr else 'Rekognition (画像解析)'} "
+                "→ DynamoDB (メタデータ)"
             )
         return "EC2 / ECS → RDS → S3"
 

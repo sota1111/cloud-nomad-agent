@@ -1,8 +1,9 @@
-from fastapi import FastAPI, Request, Depends, Form
+from typing import Optional
+
+from fastapi import Depends, FastAPI, Form, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
-from typing import Optional
 
 from app.api.requirements import router as requirements_router
 from app.config import settings

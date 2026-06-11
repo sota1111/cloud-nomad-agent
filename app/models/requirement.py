@@ -1,4 +1,3 @@
-import json
 from datetime import datetime
 
 from sqlalchemy import Boolean, DateTime, Integer, Text, func
@@ -13,7 +12,8 @@ class AppRequirement(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
     name: Mapped[str] = mapped_column(Text, nullable=False)
     description: Mapped[str | None] = mapped_column(Text)
-    app_type: Mapped[str] = mapped_column(Text, nullable=False)  # web/api/job/static/image/ocr/rag/notify
+    # web/api/job/static/image/ocr/rag/notify
+    app_type: Mapped[str] = mapped_column(Text, nullable=False)
     execution_frequency: Mapped[str | None] = mapped_column(Text)  # hourly/daily/monthly/realtime
     monthly_access: Mapped[int | None] = mapped_column(Integer)
     storage_gb: Mapped[int | None] = mapped_column(Integer, default=0)
