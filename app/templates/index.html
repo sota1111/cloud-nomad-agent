@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Cloud Nomad Agent - ホーム{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>☁️ Cloud Nomad Agent</h1>
+    <p>アプリ要件を入力すると、GCP / AWS / Azure / Cloudflare の最適なクラウドを推奨します。</p>
+    <p>
+        <a href="/input" class="btn">要件を入力する</a>
+        &nbsp;
+        <a href="/samples" class="btn">サンプルを見る</a>
+    </p>
+</div>
+<div class="card">
+    <h2>サンプルアプリ</h2>
+    <p>以下のサンプルで期待される推奨クラウドを確認できます：</p>
+    <ul>
+        <li>kindle-sale-monitor → <strong>GCP</strong></li>
+        <li>shrine-stair-trainer → <strong>Cloudflare</strong></li>
+        <li>toddler-nas-photo-indexer → <strong>AWS</strong></li>
+        <li>toddler-private-rag → <strong>Azure</strong></li>
+    </ul>
+</div>
+{% endblock %}

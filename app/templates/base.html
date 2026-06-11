@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Cloud Nomad Agent{% endblock %}</title>
+    <style>
+        body { font-family: sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px; }
+        nav a { margin-right: 15px; text-decoration: none; color: #0066cc; }
+        .card { border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin: 10px 0; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background: #f5f5f5; }
+        .btn { background: #0066cc; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; }
+        .btn:hover { background: #0052a3; }
+        .recommended { background: #e8f4e8; border: 2px solid #4caf50; }
+        .score-high { color: #4caf50; font-weight: bold; }
+        .score-med { color: #ff9800; }
+        .score-low { color: #f44336; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/">🏠 ホーム</a>
+        <a href="/input">➕ 要件入力</a>
+        <a href="/samples">📋 サンプル</a>
+    </nav>
+    <hr>
+    {% block content %}{% endblock %}
+</body>
+</html>
