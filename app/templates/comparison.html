@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}比較結果 - {{ req.name }} - Cloud Nomad Agent{% endblock %}
+{% block content %}
+<div class="card recommended">
+    <h1>☁️ 推奨クラウド: <strong>{{ result.recommended_cloud }}</strong></h1>
+    <p><strong>{{ req.name }}</strong> — {{ result.recommended_reason }}</p>
+    <p>
+        <a href="/detail/{{ req.id }}" class="btn">推奨クラウド詳細</a>
+        &nbsp;
+        <a href="/architecture/{{ req.id }}" class="btn">アーキテクチャ確認</a>
+    </p>
+</div>
+
+<div class="card">
+    <h2>クラウド比較結果</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>クラウド</th>
+                <th>スコア</th>
+                <th>月額見積り</th>
+                <th>無料枠</th>
+                <th>運用難易度</th>
+                <th>推奨サービス</th>
+                <th>採用理由</th>
+                <th>不採用理由</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for score in result.scores %}
+        <tr {% if score.cloud == result.recommended_cloud %}class="recommended"{% endif %}>
+            <td>
+                {% if score.cloud == result.recommended_cloud %}⭐{% endif %}
+                <strong>{{ score.cloud }}</strong>
+            </td>
+            <td>
+                {% if score.score >= 70 %}
+                    <span class="score-high">{{ score.score }}</span>
+                {% elif score.score >= 50 %}
+                    <span class="score-med">{{ score.score }}</span>
+                {% else %}
+                    <span class="score-low">{{ score.score }}</span>
+                {% endif %}
+            </td>
+            <td>${{ score.monthly_cost_usd }}/月</td>
+            <td>{{ score.free_tier_usage }}</td>
+            <td>{{ score.operation_difficulty }}</td>
+            <td>{{ score.recommended_services | join(", ") }}</td>
+            <td>
+                <ul>{% for r in score.reasons %}<li>{{ r }}</li>{% endfor %}</ul>
+            </td>
+            <td>
+                {% if score.rejection_reasons %}
+                <ul>{% for r in score.rejection_reasons %}<li>{{ r }}</li>{% endfor %}</ul>
+                {% else %}—{% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

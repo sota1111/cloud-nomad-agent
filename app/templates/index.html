@@ -1,23 +1,41 @@
 {% extends "base.html" %}
-{% block title %}Cloud Nomad Agent - ホーム{% endblock %}
+{% block title %}Cloud Nomad Agent - クラウド推奨ツール{% endblock %}
 {% block content %}
 <div class="card">
     <h1>☁️ Cloud Nomad Agent</h1>
-    <p>アプリ要件を入力すると、GCP / AWS / Azure / Cloudflare の最適なクラウドを推奨します。</p>
+    <p>アプリ要件を入力すると、<strong>GCP / AWS / Azure / Cloudflare</strong> の最適なクラウドを推奨します。</p>
+    <p>ルールベースの選定ロジックにより、認証情報なしで即座に比較できます。</p>
+    <br>
     <p>
-        <a href="/input" class="btn">要件を入力する</a>
+        <a href="/input" class="btn">➕ 要件を入力する</a>
         &nbsp;
-        <a href="/samples" class="btn">サンプルを見る</a>
+        <a href="/samples" class="btn">📋 サンプルを見る</a>
     </p>
 </div>
+
 <div class="card">
-    <h2>サンプルアプリ</h2>
-    <p>以下のサンプルで期待される推奨クラウドを確認できます：</p>
-    <ul>
-        <li>kindle-sale-monitor → <strong>GCP</strong></li>
-        <li>shrine-stair-trainer → <strong>Cloudflare</strong></li>
-        <li>toddler-nas-photo-indexer → <strong>AWS</strong></li>
-        <li>toddler-private-rag → <strong>Azure</strong></li>
-    </ul>
+    <h2>選定ロジック</h2>
+    <table>
+        <tr>
+            <th>推奨クラウド</th>
+            <th>向いているアプリ</th>
+        </tr>
+        <tr>
+            <td><strong>GCP</strong></td>
+            <td>定期ジョブ、小規模Webアプリ、通知アプリ、Firestoreと相性が良いデータ</td>
+        </tr>
+        <tr>
+            <td><strong>Cloudflare</strong></td>
+            <td>静的サイト、PWA、localStorage中心、API不要のアプリ</td>
+        </tr>
+        <tr>
+            <td><strong>AWS</strong></td>
+            <td>画像解析、OCR、NAS連携、大容量ストレージが必要なアプリ</td>
+        </tr>
+        <tr>
+            <td><strong>Azure</strong></td>
+            <td>RAG、個人情報を含む文書検索、Azure OpenAI利用、AI要約アプリ</td>
+        </tr>
+    </table>
 </div>
 {% endblock %}

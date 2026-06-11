@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}サンプル選択 - Cloud Nomad Agent{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>サンプルアプリを選択</h1>
+    <p>以下のサンプルから選んで、クラウド比較結果を確認できます。</p>
+    <table>
+        <thead>
+            <tr>
+                <th>アプリ名</th>
+                <th>種別</th>
+                <th>特徴</th>
+                <th>期待推奨</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for sample in samples %}
+        <tr>
+            <td><strong>{{ sample.name }}</strong></td>
+            <td>{{ sample.app_type }}</td>
+            <td>
+                {% if sample.has_notification %}通知 {% endif %}
+                {% if sample.is_static %}静的 {% endif %}
+                {% if sample.has_image_video %}画像 {% endif %}
+                {% if sample.has_ocr %}OCR {% endif %}
+                {% if sample.has_rag %}RAG {% endif %}
+                {% if sample.has_personal_data %}個人情報 {% endif %}
+            </td>
+            <td>
+                {% if sample.name == "kindle-sale-monitor" %}GCP
+                {% elif sample.name == "shrine-stair-trainer" %}Cloudflare
+                {% elif sample.name == "toddler-nas-photo-indexer" %}AWS
+                {% elif sample.name == "toddler-private-rag" %}Azure
+                {% else %}—{% endif %}
+            </td>
+            <td><a href="/compare/{{ sample.id }}" class="btn">比較する</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">サンプルデータがありません</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

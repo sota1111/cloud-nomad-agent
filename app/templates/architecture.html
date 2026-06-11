@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}アーキテクチャ - {{ req.name }} - Cloud Nomad Agent{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>推奨アーキテクチャ</h1>
+    <h2>{{ req.name }} → <strong>{{ result.recommended_cloud }}</strong></h2>
+</div>
+
+<div class="card recommended">
+    <h2>推奨構成</h2>
+    <p style="font-size: 1.2em; font-family: monospace;">{{ result.recommended_architecture }}</p>
+</div>
+
+<div class="card">
+    <h2>要件サマリ</h2>
+    <table>
+        <tr><th>種別</th><td>{{ req.app_type }}</td></tr>
+        <tr><th>実行頻度</th><td>{{ req.execution_frequency or "常時/なし" }}</td></tr>
+        <tr><th>月間アクセス</th><td>{{ req.monthly_access or 0 }}回</td></tr>
+        <tr><th>ストレージ</th><td>{{ req.storage_gb or 0 }} GB</td></tr>
+        <tr>
+            <th>利用機能</th>
+            <td>
+                {% if req.has_image_video %}画像・動画 {% endif %}
+                {% if req.has_ai %}AI {% endif %}
+                {% if req.has_ocr %}OCR {% endif %}
+                {% if req.has_rag %}RAG {% endif %}
+                {% if req.has_notification %}通知 {% endif %}
+                {% if req.has_personal_data %}個人情報 {% endif %}
+                {% if req.is_static %}静的サイト {% endif %}
+                {% if not req.has_image_video and not req.has_ai and not req.has_ocr and not req.has_rag and not req.has_notification and not req.has_personal_data and not req.is_static %}標準構成{% endif %}
+            </td>
+        </tr>
+    </table>
+</div>
+
+<div class="card">
+    <p>
+        <a href="/detail/{{ req.id }}" class="btn">← 推奨詳細</a>
+        &nbsp;
+        <a href="/compare/{{ req.id }}" class="btn">← 比較結果</a>
+        &nbsp;
+        <a href="/" class="btn">🏠 ホーム</a>
+    </p>
+</div>
+{% endblock %}

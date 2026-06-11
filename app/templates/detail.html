@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}推奨詳細 - {{ req.name }} - Cloud Nomad Agent{% endblock %}
+{% block content %}
+<div class="card recommended">
+    <h1>推奨クラウド: {{ result.recommended_cloud }}</h1>
+    <h2>{{ req.name }}</h2>
+    {% if req.description %}<p>{{ req.description }}</p>{% endif %}
+</div>
+
+{% if recommended %}
+<div class="card">
+    <h2>推奨クラウド詳細</h2>
+    <table>
+        <tr><th>クラウド</th><td><strong>{{ recommended.cloud }}</strong></td></tr>
+        <tr><th>推奨スコア</th><td class="score-high">{{ recommended.score }}</td></tr>
+        <tr><th>月額見積り</th><td>${{ recommended.monthly_cost_usd }}/月</td></tr>
+        <tr><th>無料枠活用度</th><td>{{ recommended.free_tier_usage }}</td></tr>
+        <tr><th>運用難易度</th><td>{{ recommended.operation_difficulty }}</td></tr>
+        <tr><th>推奨サービス構成</th><td>{{ recommended.recommended_services | join(" → ") }}</td></tr>
+        <tr>
+            <th>採用理由</th>
+            <td><ul>{% for r in recommended.reasons %}<li>{{ r }}</li>{% endfor %}</ul></td>
+        </tr>
+        {% if recommended.rejection_reasons %}
+        <tr>
+            <th>不採用理由（他クラウド比）</th>
+            <td><ul>{% for r in recommended.reasons %}<li>{{ r }}</li>{% endfor %}</ul></td>
+        </tr>
+        {% endif %}
+        {% if recommended.migration_candidate %}
+        <tr><th>将来の移行候補</th><td>{{ recommended.migration_candidate }}</td></tr>
+        {% endif %}
+    </table>
+</div>
+{% endif %}
+
+<div class="card">
+    <p>
+        <a href="/compare/{{ req.id }}" class="btn">← 比較結果に戻る</a>
+        &nbsp;
+        <a href="/architecture/{{ req.id }}" class="btn">アーキテクチャ確認 →</a>
+    </p>
+</div>
+{% endblock %}

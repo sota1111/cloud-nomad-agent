@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}要件入力 - Cloud Nomad Agent{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>アプリ要件を入力</h1>
+    <form method="post" action="/input">
+        <table>
+            <tr>
+                <th>アプリ名 *</th>
+                <td><input type="text" name="name" required placeholder="例: my-web-app" style="width:300px"></td>
+            </tr>
+            <tr>
+                <th>概要</th>
+                <td><textarea name="description" rows="2" style="width:300px" placeholder="アプリの概要を記述"></textarea></td>
+            </tr>
+            <tr>
+                <th>アプリ種別 *</th>
+                <td>
+                    <select name="app_type" required>
+                        <option value="web">Webアプリ</option>
+                        <option value="api">API</option>
+                        <option value="job">定期ジョブ</option>
+                        <option value="static">静的サイト</option>
+                        <option value="image">画像解析</option>
+                        <option value="ocr">OCR</option>
+                        <option value="rag">RAG</option>
+                        <option value="notify">通知アプリ</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <th>実行頻度</th>
+                <td>
+                    <select name="execution_frequency">
+                        <option value="">なし/常時</option>
+                        <option value="realtime">リアルタイム</option>
+                        <option value="hourly">1時間ごと</option>
+                        <option value="daily">1日1回</option>
+                        <option value="monthly">月1回</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <th>月間アクセス数</th>
+                <td><input type="number" name="monthly_access" value="0" min="0"></td>
+            </tr>
+            <tr>
+                <th>保存データ量 (GB)</th>
+                <td><input type="number" name="storage_gb" value="0" min="0"></td>
+            </tr>
+        </table>
+
+        <h3>利用機能</h3>
+        <table>
+            <tr>
+                <th>画像・動画あり</th>
+                <td><input type="checkbox" name="has_image_video" value="on"></td>
+                <th>AI利用</th>
+                <td><input type="checkbox" name="has_ai" value="on"></td>
+            </tr>
+            <tr>
+                <th>OCR利用</th>
+                <td><input type="checkbox" name="has_ocr" value="on"></td>
+                <th>RAG利用</th>
+                <td><input type="checkbox" name="has_rag" value="on"></td>
+            </tr>
+            <tr>
+                <th>通知機能あり</th>
+                <td><input type="checkbox" name="has_notification" value="on"></td>
+                <th>個人情報含む</th>
+                <td><input type="checkbox" name="has_personal_data" value="on"></td>
+            </tr>
+            <tr>
+                <th>静的サイト</th>
+                <td><input type="checkbox" name="is_static" value="on"></td>
+                <td colspan="2"></td>
+            </tr>
+        </table>
+        <br>
+        <button type="submit" class="btn">クラウドを比較する →</button>
+    </form>
+</div>
+{% endblock %}
